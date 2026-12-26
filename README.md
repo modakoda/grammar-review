@@ -101,7 +101,7 @@ A web search finds only pages it has indexed, and only sentences copied word for
 
 ## Windows
 
-`windows/` holds a first Windows version, in C# for .NET 10: a notification-area app that follows the text field you're typing in, in any app, through UI Automation, the Windows counterpart of the macOS Accessibility API.
+`windows/` holds a first Windows version, in C# for .NET 11: a notification-area app that follows the text field you're typing in, in any app, through UI Automation, the Windows counterpart of the macOS Accessibility API.
 
 - **Spelling** from the Windows spell checker, in any language Windows has a dictionary for: the keyboard layout's, or one you choose.
 - **Offline grammar** from Harper: get `harper-ls.exe` from [Harper's releases](https://github.com/Automattic/harper/releases) (`harper-ls-x86_64-pc-windows-msvc.zip`) or with `cargo install harper-ls`, and choose it in Settings if it isn't on your `PATH`.
@@ -112,7 +112,7 @@ A web search finds only pages it has indexed, and only sentences copied word for
 
 Not on Windows yet: rewriting, *Write with AI*, the editor window, tone detection, the style guide, writing goals, other AI services and local models, the plagiarism check, updates and an installer.
 
-Build it with the [.NET 10 SDK](https://dotnet.microsoft.com/download). macOS and Linux can build and test it but not run it:
+Build it with the [.NET 11 SDK](https://dotnet.microsoft.com/download). macOS and Linux can build and test it but not run it:
 
 ```bash
 dotnet build windows/GrammarReview.Windows.slnx

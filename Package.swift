@@ -10,7 +10,7 @@ let package = Package(
         .executable(name: "GrammarReview", targets: ["GrammarReviewApp"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/sparkle-project/Sparkle", .upToNextMajor(from: "2.10.0")),
+        .package(url: "https://github.com/sparkle-project/Sparkle", .upToNextMajor(from: "2.11.1")),
     ],
     targets: [
         .target(name: "GrammarModels"),
