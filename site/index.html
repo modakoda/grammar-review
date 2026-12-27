@@ -451,7 +451,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 footer span { display: inline-flex; align-items: center; gap: 8px; }
 footer img { width: 18px; height: 18px; border-radius: 4px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
-footer a { text-decoration: none; color: var(--ink-2); }
+footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
 footer a:hover { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -478,6 +478,94 @@ footer a:hover { color: var(--ink); }
   "downloadUrl": "https://modakoda.github.io/grammar-review/download/Grammar-Review.dmg",
   "sameAs": "https://github.com/modakoda/grammar-review",
   "publisher": { "@type": "Organization", "name": "Modakoda", "url": "https://modakoda.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app is free and open source. Spelling, consistency and the style guide cost nothing. AI suggestions use either your own API key, billed by that service for what you use, or a local model, which costs nothing at all. Settings → AI → Usage shows this month’s requests, tokens and an estimated cost at the service’s list prices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which apps does it work in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any app that exposes its text to macOS Accessibility: native Mac apps, Safari, Chrome and other Chromium browsers, and Electron apps. When an app refuses edits, Grammar Review pastes the fix instead and restores your clipboard afterwards. Canvas-based editors that draw their own text, like Google Docs, don’t expose it, so they get nothing. Where an app reports text positions wrongly, you still get the badge and the panel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work in my language?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spelling works in every language your Mac has a dictionary for. AI suggestions detect the language automatically, or you can fix it in Settings, and the fix always stays in your language. The large hosted models handle many languages well; small local models are best in English."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the grammar checker work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Spelling, consistency and your style guide are always checked on your Mac. Install Harper, a free open-source grammar checker ( brew install harper ), and English grammar, punctuation and word choice are checked offline too, with no AI. With a local model in LM Studio or Ollama, AI suggestions stay on your Mac as well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does my text go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nowhere, unless AI is on. Then the paragraphs you changed (up to 6,000 characters by default), the text whose tone you asked about, and what you rewrite or draft go to the service you chose with your own key, or to your local model server. The editor’s plagiarism check sends up to 20 sentences to Brave Search, only when you click Check for Plagiarism. Password fields and apps you switched off are never read. Only settings and request counts are saved on disk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my team share a style guide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add rules in Settings → Style Guide, then Export them as CSV or JSON. Teammates click Import…; an imported rule replaces one for the same term. Rules are checked offline in every app and win over AI suggestions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Write with AI make things up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It’s told never to invent facts it wasn’t given, like dates, prices, numbers or names. Instead it leaves a placeholder such as [date] for you to fill in. Nothing goes into your text until you press Insert or Replace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why isn’t it in the App Store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The App Store sandbox doesn’t allow an app to read and edit text fields in other apps, which is the whole point of Grammar Review."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "macOS says it can’t open the app",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Notarized releases open normally. If a build isn’t notarized, macOS stops it the first time: Control-click the app in Applications and choose Open, or click Open Anyway in System Settings → Privacy & Security. You only need to do this once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "It keeps asking for Accessibility again",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "macOS ties the permission to the app’s code signature, and every unsigned rebuild gets a new one. Click Reset Permission in the setup guide and switch it on again. If you build from source, run scripts/setup-signing.sh once to stop it happening after each rebuild."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -557,10 +645,10 @@ footer a:hover { color: var(--ink); }
   <div class="wrap">
     <p class="kicker reveal">Features</p>
     <h2 id="features-h" class="reveal">Everything a paid assistant does. Without the subscription.</h2>
-    <p class="sub reveal">Checks as you type, rewrites, drafting, tone, and a style guide for your team. In every app you already write in.</p>
+    <p class="sub reveal">A grammar checker, spell checker and writing assistant in one: checks as you type, rewrites, drafting, tone, and a style guide for your team. In every app you already write in.</p>
     <div class="grid">
       <article class="feat reveal"><p class="art">Mail · Notes · Slack · Safari · Chrome · Pages…</p><h3>Works wherever you type</h3><p>No browser extension, no pasting into a website. Grammar Review reads the focused field through macOS Accessibility, so it shows up in the apps you already use, and switches on Chrome’s and Electron’s hidden accessibility modes for you.</p></article>
-      <article class="feat reveal"><p class="art mono">spelling → 0 ms &nbsp;·&nbsp; AI → after you pause</p><h3>Instant, then intelligent</h3><p>Two engines, layered. Spelling, consistency and your style guide are checked on the Mac in milliseconds. After you pause, the AI reads only the paragraphs you changed.</p></article>
+      <article class="feat reveal"><p class="art mono">spelling → 0 ms &nbsp;·&nbsp; AI → after you pause</p><h3>Instant, then intelligent</h3><p>Two engines, layered. Spelling, consistency and your style guide are checked on the Mac in milliseconds, and so is English grammar once you install Harper, a free open-source grammar checker. After you pause, the AI reads only the paragraphs you changed.</p></article>
       <article class="feat reveal"><p class="art">I <span class="u u-red">has</span> a <span class="u u-blue">very unique</span> <span class="u u-amber">idea</span></p><h3>Colour says how much it matters</h3><p>Red for correctness, blue for clarity, a third colour for style. Hover an underline, or just move the caret into it, to see why and fix it.</p></article>
       <article class="feat reveal"><div class="art"><div class="chips" aria-hidden="true"><span class="chip on">Improve</span><span class="chip">Rephrase</span><span class="chip">Concise</span><span class="chip">Simplify</span><span class="chip">Expand</span><span class="chip">Professional</span><span class="chip">Formal</span><span class="chip">Informal</span><span class="chip">Friendly</span><span class="chip">Confident</span><span class="chip">Diplomatic</span><span class="chip">Persuasive</span><span class="chip">Academic</span></div></div><h3>Rewrite in 13 styles, or in your own words <span class="keys"><kbd>⌃⌥R</kbd></span></h3><p>Select text in any app, or just put the cursor in a sentence to rephrase it. Press the shortcut, pick a style, or type “make it sound excited”. Preview, then replace.</p></article>
       <article class="feat reveal"><p class="art">“a polite reply declining the meeting”</p><h3>Write with AI <span class="keys"><kbd>⌃⌥W</kbd></span></h3><p>Say what you need. It can read the field for context. Insert puts the draft at the cursor, Replace swaps it for your selection. Facts it wasn’t given become placeholders like [date], never guesses.</p></article>
@@ -615,6 +703,7 @@ footer a:hover { color: var(--ink); }
         <h3>Goals</h3><p>Pick a style, audience, domain and intent for this text from the Goals menu. The editor keeps its own, apart from your per-app goals.</p>
         <h3>Rewrite</h3><p>The sentence or paragraph at the cursor, or the selection, in any of the 13 styles or as you describe it.</p>
         <h3>Write with AI</h3><p>Draft from a short request, with the editor’s text as context if you like. It goes in at the cursor or replaces the selection.</p>
+        <h3>Plagiarism check</h3><p>Searches your sentences on the web with your own Brave Search key, lists the pages that contain them and highlights the matches, with an APA, MLA or Chicago citation for each source. Nothing is sent until you click Check for Plagiarism.</p>
       </div>
     </div>
   </div>
@@ -648,7 +737,7 @@ footer a:hover { color: var(--ink); }
       <p class="sub reveal">A tool that reads everything you type has to earn that. Grammar Review is built to see as little as possible, and to keep none of it.</p>
       <ul class="reveal">
         <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg><span>Password fields are never read. Terminals, password managers and code editors are off by default, and you can switch off any app.</span></li>
-        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg><span>Spelling, consistency and your style guide are checked on the Mac. Text is sent only while AI is on: the paragraphs you changed, the text whose tone you asked about, and what you rewrite or draft.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg><span>Spelling, consistency and your style guide are checked on the Mac, and English grammar too with Harper installed. Text is sent only while AI is on: the paragraphs you changed, the text whose tone you asked about, and what you rewrite or draft. The editor’s plagiarism check sends up to 20 of your sentences to Brave Search, only when you click Check for Plagiarism.</span></li>
         <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg><span>It goes only to the AI service you chose, with your own key, or to your local model server. With a model on your Mac, nothing leaves it at all.</span></li>
         <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg><span>Only settings and AI request counts are stored on disk, never text. API keys live in the Keychain.</span></li>
         <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg><span>Release builds check the project website for updates about once a day. Nothing about you or your text is sent with it.</span></li>
@@ -712,7 +801,8 @@ footer a:hover { color: var(--ink); }
       <details><summary>What does it cost?</summary><div class="a"><p>The app is free and open source. Spelling, consistency and the style guide cost nothing. AI suggestions use either your own API key, billed by that service for what you use, or a local model, which costs nothing at all.</p><p>Settings → AI → Usage shows this month’s requests, tokens and an estimated cost at the service’s list prices.</p></div></details>
       <details><summary>Which apps does it work in?</summary><div class="a"><p>Any app that exposes its text to macOS Accessibility: native Mac apps, Safari, Chrome and other Chromium browsers, and Electron apps. When an app refuses edits, Grammar Review pastes the fix instead and restores your clipboard afterwards.</p><p>Canvas-based editors that draw their own text, like Google Docs, don’t expose it, so they get nothing. Where an app reports text positions wrongly, you still get the badge and the panel.</p></div></details>
       <details><summary>Does it work in my language?</summary><div class="a"><p>Spelling works in every language your Mac has a dictionary for. AI suggestions detect the language automatically, or you can fix it in Settings, and the fix always stays in your language. The large hosted models handle many languages well; small local models are best in English.</p></div></details>
-      <details><summary>Where does my text go?</summary><div class="a"><p>Nowhere, unless AI is on. Then the paragraphs you changed (up to 6,000 characters by default), the text whose tone you asked about, and what you rewrite or draft go to the service you chose with your own key, or to your local model server. Password fields and apps you switched off are never read. Only settings and request counts are saved on disk.</p></div></details>
+      <details><summary>Does the grammar checker work offline?</summary><div class="a"><p>Yes. Spelling, consistency and your style guide are always checked on your Mac. Install Harper, a free open-source grammar checker (<code>brew install harper</code>), and English grammar, punctuation and word choice are checked offline too, with no AI. With a local model in LM Studio or Ollama, AI suggestions stay on your Mac as well.</p></div></details>
+      <details><summary>Where does my text go?</summary><div class="a"><p>Nowhere, unless AI is on. Then the paragraphs you changed (up to 6,000 characters by default), the text whose tone you asked about, and what you rewrite or draft go to the service you chose with your own key, or to your local model server. The editor’s plagiarism check sends up to 20 sentences to Brave Search, only when you click Check for Plagiarism. Password fields and apps you switched off are never read. Only settings and request counts are saved on disk.</p></div></details>
       <details><summary>Can my team share a style guide?</summary><div class="a"><p>Yes. Add rules in Settings → Style Guide, then Export them as CSV or JSON. Teammates click Import…; an imported rule replaces one for the same term. Rules are checked offline in every app and win over AI suggestions.</p></div></details>
       <details><summary>Does Write with AI make things up?</summary><div class="a"><p>It’s told never to invent facts it wasn’t given, like dates, prices, numbers or names. Instead it leaves a placeholder such as [date] for you to fill in. Nothing goes into your text until you press Insert or Replace.</p></div></details>
       <details><summary>Why isn’t it in the App Store?</summary><div class="a"><p>The App Store sandbox doesn’t allow an app to read and edit text fields in other apps, which is the whole point of Grammar Review.</p></div></details>
@@ -726,7 +816,7 @@ footer a:hover { color: var(--ink); }
 <section class="final" aria-labelledby="final-h">
   <div class="wrap">
     <h2 id="final-h" class="reveal">Write like you proofread.<br>Without proofreading.</h2>
-    <p class="sub reveal center">Free, native and private. Your next email deserves it.</p>
+    <p class="sub reveal center">A free grammar checker for your Mac, native and private. Your next email deserves it.</p>
     <p class="cta reveal"><a class="btn btn-primary btn-lg" href="#download" data-dl><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M3 14v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2"/></svg>Download for Mac</a><a class="btn btn-ghost btn-lg" href="https://github.com/modakoda/grammar-review">Source on GitHub</a></p>
   </div>
 </section>

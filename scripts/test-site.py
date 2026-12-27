@@ -220,11 +220,22 @@ class SearchEngines(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(os.path.dirname(PAGE), image[len(self.URL):])))
 
     def test_structured_data_describes_the_app(self):
-        self.assertEqual(len(P.jsonld), 1)
-        data = json.loads(P.jsonld[0])
-        self.assertEqual(data["@type"], "SoftwareApplication")
+        data = {d["@type"]: d for d in map(json.loads, P.jsonld)}["SoftwareApplication"]
         self.assertEqual(data["url"], self.URL)
         self.assertEqual(data["offers"]["price"], "0")
+
+    def test_faq_data_matches_the_visible_faq(self):
+        def clean(markup):
+            return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", markup)).split())
+
+        shown = re.findall(r'<details><summary>(.*?)</summary><div class="a">(.*?)</div></details>', SOURCE, re.S)
+        data = {d["@type"]: d for d in map(json.loads, P.jsonld)}["FAQPage"]
+        self.assertGreater(len(shown), 0)
+        self.assertEqual(
+            [(q["name"], q["acceptedAnswer"]["text"]) for q in data["mainEntity"]],
+            [(clean(q), clean(a)) for q, a in shown],
+            "the FAQ in the JSON-LD should repeat the FAQ on the page, word for word",
+        )
 
     def test_heading_text_has_no_staged_typo(self):
         h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", SOURCE, re.S).group(1))
