@@ -81,7 +81,7 @@ class Page(html.parser.HTMLParser):
                 self.inline_handlers += 1
             if name in ("src", "href") and value and value.startswith(("http://", "https://", "//")):
                 host = re.sub(r"^(https?:)?//", "", value).split("/")[0]
-                if host not in ("github.com", "modakoda.com", "modakoda.github.io"):
+                if host not in ("github.com", "modakoda.com", "grammar-review.modakoda.com"):
                     self.external.append((tag, host))
         if tag == "script":
             self._in = "jsonld" if a.get("type") == "application/ld+json" else "script"
@@ -200,7 +200,7 @@ class Structure(unittest.TestCase):
 class SearchEngines(unittest.TestCase):
     """What Google needs to index the page and show it well."""
 
-    URL = "https://modakoda.github.io/grammar-review/"
+    URL = "https://grammar-review.modakoda.com/"
 
     def test_title_and_description_fit_a_search_result(self):
         title = re.search(r"<title>(.*?)</title>", SOURCE).group(1)
@@ -213,6 +213,10 @@ class SearchEngines(unittest.TestCase):
         self.assertNotIn("noindex", P.meta.get("robots", ""))
         with open(os.path.join(os.path.dirname(PAGE), "sitemap.xml"), encoding="utf-8") as f:
             self.assertIn(f"<loc>{self.URL}</loc>", f.read())
+        with open(os.path.join(os.path.dirname(PAGE), "robots.txt"), encoding="utf-8") as f:
+            robots = f.read()
+        self.assertIn(f"Sitemap: {self.URL}sitemap.xml", robots)
+        self.assertNotIn("Disallow: /", robots)
 
     def test_social_image_is_absolute_and_exists(self):
         image = re.search(r'<meta property="og:image" content="([^"]+)">', SOURCE).group(1)

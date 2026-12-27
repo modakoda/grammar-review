@@ -98,8 +98,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          BASE_URL: ${{ steps.pages.outputs.base_url }}
-        run: python3 scripts/assemble-site.py "$RUNNER_TEMP/site" --base-url "$BASE_URL"
+        # The script's own base URL, not configure-pages': behind the custom domain's proxy Pages
+        # reports an http:// address, and Sparkle refuses updates that aren't https.
+        run: python3 scripts/assemble-site.py "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site

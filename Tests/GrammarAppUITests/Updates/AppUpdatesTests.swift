@@ -3,7 +3,7 @@ import Testing
 @testable import GrammarAppUI
 
 @Suite struct UpdaterConfigurationTests {
-    static let feed = "https://modakoda.github.io/grammar-review/appcast.xml"
+    static let feed = "https://grammar-review.modakoda.com/appcast.xml"
     static let key = Data(repeating: 7, count: 32).base64EncodedString()
 
     private func configuration(feed: Any? = Self.feed, key: Any? = Self.key) -> UpdaterConfiguration {
@@ -36,7 +36,7 @@ import Testing
     @Test func feedMustBeHTTPS() {
         #expect(!configuration(feed: nil).isEnabled)
         #expect(!configuration(feed: "").isEnabled)
-        #expect(!configuration(feed: "http://modakoda.github.io/grammar-review/appcast.xml").isEnabled)
+        #expect(!configuration(feed: "http://grammar-review.modakoda.com/appcast.xml").isEnabled)
         #expect(!configuration(feed: "file:///tmp/appcast.xml").isEnabled)
         #expect(!configuration(feed: "https://").isEnabled)
         #expect(!configuration(feed: "appcast.xml").isEnabled)

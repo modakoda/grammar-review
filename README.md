@@ -2,7 +2,7 @@
 
 A Grammarly-style writing assistant for macOS. It lives in the menu bar, follows the text field you're typing in — in any app — underlines mistakes in place, and fixes them with one click.
 
-Download it, or try the live demo, at [modakoda.github.io/grammar-review](https://modakoda.github.io/grammar-review/).
+Download it, or try the live demo, at [grammar-review.modakoda.com](https://grammar-review.modakoda.com/).
 
 - **Instant spelling** from the macOS spellchecker, in any language you have a dictionary for.
 - **Offline grammar** from [Harper](https://writewithharper.com), an open-source grammar checker that runs on your Mac: English grammar, punctuation and word choice as you type, with no AI and no network (see [Offline grammar](#offline-grammar)).
@@ -30,7 +30,7 @@ Download it, or try the live demo, at [modakoda.github.io/grammar-review](https:
 
 ## Install
 
-Grammar Review needs macOS 14 or later. Download the latest release from the [website](https://modakoda.github.io/grammar-review/#download), or [build it yourself](#development). A release that isn't notarized is labelled so; macOS asks before opening it the first time (System Settings → Privacy & Security → *Open Anyway*).
+Grammar Review needs macOS 14 or later. Download the latest release from the [website](https://grammar-review.modakoda.com/#download), or [build it yourself](#development). A release that isn't notarized is labelled so; macOS asks before opening it the first time (System Settings → Privacy & Security → *Open Anyway*).
 
 On first launch the setup guide asks for:
 
@@ -264,7 +264,7 @@ scripts/release.sh --ad-hoc
 
 ### Updates
 
-Grammar Review updates itself with [Sparkle](https://sparkle-project.org) 2. It reads the update feed at `https://modakoda.github.io/grammar-review/appcast.xml` (`SUFeedURL` in `App/Info.plist`) once a day, or when you choose *Check for Updates…*, and installs an update only if its zip is signed with the update key: the app carries the public half (`SUPublicEDKey`), and the release workflow signs with the private half. `scripts/build-app.sh` adds the public key from `SPARKLE_PUBLIC_KEY`; builds without it, such as every local build, never start the updater and show no update controls.
+Grammar Review updates itself with [Sparkle](https://sparkle-project.org) 2. It reads the update feed at `https://grammar-review.modakoda.com/appcast.xml` (`SUFeedURL` in `App/Info.plist`) once a day, or when you choose *Check for Updates…*, and installs an update only if its zip is signed with the update key: the app carries the public half (`SUPublicEDKey`), and the release workflow signs with the private half. `scripts/build-app.sh` adds the public key from `SPARKLE_PUBLIC_KEY`; builds without it, such as every local build, never start the updater and show no update controls.
 
 Set up the key once, on a Mac you trust. `generate_keys` keeps the private key in that Mac's login keychain:
 
@@ -291,7 +291,7 @@ python3 -m http.server 4173 --directory site
 
 Two test suites cover the page. `python3 scripts/test-site.py` checks its structure, links, accessibility basics, the download contract and the facts it states, without a browser. `site/tests/` runs the demos and the download states in headless Chromium at desktop and phone widths: `cd site/tests && npm ci && npx playwright install chromium && npm test`. `.github/workflows/site.yml` runs both, and `scripts/test-assemble-site.py`, on every change to the site.
 
-Once they pass, the same workflow publishes the site to GitHub Pages on every push to `main` that touches it and after every release. Before the first deploy, set Settings → Pages → *Source* to **GitHub Actions**. Release files never go into git: `scripts/assemble-site.py` copies `site/` and adds these, made from the GitHub releases:
+Once they pass, the same workflow publishes the site to GitHub Pages on every push to `main` that touches it and after every release. Before the first deploy, set Settings → Pages → *Source* to **GitHub Actions**. The site is served at `grammar-review.modakoda.com`: a `CNAME` DNS record for it points to `modakoda.github.io`, and Settings → Pages → *Custom domain* names it. Release files never go into git: `scripts/assemble-site.py` copies `site/` and adds these, made from the GitHub releases:
 
 | Path | What |
 |---|---|
@@ -300,7 +300,7 @@ Once they pass, the same workflow publishes the site to GitHub Pages on every pu
 | `appcast.xml` | Sparkle's update feed: the last 10 releases signed as updates, with their release notes (so the notes are public too) |
 | `updates/Grammar-Review-<version>.zip` | Those releases' zips |
 
-All of them are under `https://modakoda.github.io/grammar-review/`. `latest.json` looks like this, and has `"version": null` and no files before the first release:
+All of them are under `https://grammar-review.modakoda.com/`. `latest.json` looks like this, and has `"version": null` and no files before the first release:
 
 ```json
 {

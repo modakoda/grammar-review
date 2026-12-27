@@ -40,7 +40,7 @@
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>SUFeedURL</key>
-	<string>https://modakoda.github.io/grammar-review/appcast.xml</string>
+	<string>https://grammar-review.modakoda.com/appcast.xml</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUVerifyUpdateBeforeExtraction</key>

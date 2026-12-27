@@ -40,7 +40,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_BASE_URL = "https://modakoda.github.io/grammar-review/"
+DEFAULT_BASE_URL = "https://grammar-review.modakoda.com/"
 RELEASE_LIMIT = 10
 SPARKLE = "http://www.andymatuschak.org/xml-namespaces/sparkle"
 SAFE_NAME = re.compile(r"^[0-9A-Za-z][0-9A-Za-z._+-]*$")
