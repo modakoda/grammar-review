@@ -79,7 +79,7 @@ class Page(html.parser.HTMLParser):
                 self.inline_handlers += 1
             if name in ("src", "href") and value and value.startswith(("http://", "https://", "//")):
                 host = re.sub(r"^(https?:)?//", "", value).split("/")[0]
-                if host not in ("github.com",):
+                if host not in ("github.com", "modakoda.com"):
                     self.external.append((tag, host))
         if tag == "script":
             self._in = "script"
