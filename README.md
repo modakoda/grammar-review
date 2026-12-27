@@ -15,7 +15,6 @@ Download it, or try the live demo, at [modakoda.github.io/grammar-review](https:
 - **Editor window** (`⌃⌥E`): write or paste text, review every suggestion in a sidebar, set writing goals, and see insights: tone, a readability score with long sentences highlighted, and word, sentence and reading-time counts.
 - **Plagiarism check** in the editor: your sentences are searched on the web, the pages that contain them are listed, with an APA, MLA or Chicago citation for each (see [Plagiarism check](#plagiarism-check)).
 - **Updates itself**: released builds check for a new version once a day.
-- **A Windows version** in `windows/` (see [Windows](#windows)).
 
 ## Contents
 
@@ -27,7 +26,6 @@ Download it, or try the live demo, at [modakoda.github.io/grammar-review](https:
 - [Privacy](#privacy)
 - [Troubleshooting](#troubleshooting)
 - [Known limitations](#known-limitations)
-- [Windows](#windows)
 - [Development](#development)
 
 ## Install
@@ -140,38 +138,6 @@ A web search finds only pages it has indexed, and only sentences copied word for
 - Apps that don't expose their text through Accessibility get nothing: canvas-based editors like Google Docs, games, some cross-platform toolkits.
 - Underlines rely on each app reporting text positions. Where an app reports them wrongly or not at all, you still get the badge and panel.
 - Not on the Mac App Store: the sandbox forbids controlling other apps.
-- The Windows version is new. It is built and its checking code tested on every push, but it hasn't yet been tried app by app the way the Mac version has, and apps report text positions through UI Automation with varying accuracy.
-
-## Windows
-
-`windows/` holds a first Windows version, in C# for .NET 11: a notification-area app that follows the text field you're typing in, in any app, through UI Automation, the Windows counterpart of the macOS Accessibility API.
-
-- **Spelling** from the Windows spell checker, in any language Windows has a dictionary for: the keyboard layout's, or one you choose.
-- **Offline grammar** from Harper: get `harper-ls.exe` from [Harper's releases](https://github.com/Automattic/harper/releases) (`harper-ls-x86_64-pc-windows-msvc.zip`) or with `cargo install harper-ls`, and choose it in Settings if it isn't on your `PATH`.
-- **Grammar, clarity and style** from Claude, with the Mac app's prompt. The key is kept in Windows Credential Manager; `ANTHROPIC_API_KEY` works too.
-- **Underlines, a suggestion card** on hover, and **a badge** with the issue count. Click the badge, or press `Ctrl+Alt+G`, for every suggestion and *Fix All*.
-- **Fixes are typed** into the field: the words are selected and the replacement is sent as keystrokes, so the clipboard is untouched and the app's own undo works.
-- **Settings** for the language, the Claude key and model, Harper, the apps to leave alone and your dictionary. The notification-area menu turns checking, AI and the current app on and off.
-
-Not on Windows yet: rewriting, *Write with AI*, the editor window, tone detection, the style guide, writing goals, other AI services and local models, the plagiarism check, updates and an installer.
-
-Build it with the [.NET 11 SDK](https://dotnet.microsoft.com/download). macOS and Linux can build and test it but not run it:
-
-```bash
-dotnet build windows/GrammarReview.Windows.slnx
-```
-
-```bash
-dotnet test --project windows/tests/GrammarReview.Core.Tests
-```
-
-```bash
-dotnet publish windows/src/GrammarReview.Windows -c Release -r win-x64 --self-contained -o build/windows
-```
-
-`build/windows/GrammarReview.exe` then runs on Windows 10 or later without .NET installed. CI builds and tests the Windows version on every push and keeps that folder for a week, as the run's *Grammar-Review-Windows-x64* artifact.
-
-`GrammarReview.Core` is cross-platform, so its tests run anywhere: the checking (paragraphs, edit location, rebasing and merging, ported from the Swift engine), the Claude client and the Harper client. `GrammarReview.Windows` has UI Automation, the spell checker, Credential Manager, the overlays and Settings.
 
 ## Development
 
@@ -249,7 +215,7 @@ To run these checks on the staged files before every commit, enable the hook onc
 git config core.hooksPath .githooks
 ```
 
-CI (`.github/workflows/ci.yml`) runs `scripts/lint.sh`, builds with compiler warnings treated as errors, runs the tests and makes a release build on every push to `main` and every pull request. It installs Harper first, so the tests that talk to a real `harper-ls` run too (locally they're skipped without it). A Windows runner builds and tests the Windows version (see [Windows](#windows)).
+CI (`.github/workflows/ci.yml`) runs `scripts/lint.sh`, builds with compiler warnings treated as errors, runs the tests and makes a release build on every push to `main` and every pull request. It installs Harper first, so the tests that talk to a real `harper-ls` run too (locally they're skipped without it).
 
 For [Claude Code](https://claude.com/claude-code), `.claude/settings.json` enables two plugins from Anthropic's official marketplace: `swift-lsp` gives Claude SourceKit-LSP's diagnostics and code navigation for the Swift sources, and `pr-review-toolkit` adds `/pr-review-toolkit:review-pr` and review agents for silent failures, test coverage, comments, type design and simplification.
 
@@ -262,9 +228,9 @@ scripts/security.sh
 ```
 
 - [Gitleaks](https://github.com/gitleaks/gitleaks): API keys and other secrets in the commit history.
-- [OSV-Scanner](https://google.github.io/osv-scanner/): known vulnerabilities in the locked dependencies (`Package.resolved`, `site/tests/package-lock.json`, and the Windows version's `packages.lock.json` files).
+- [OSV-Scanner](https://google.github.io/osv-scanner/): known vulnerabilities in the locked dependencies (`Package.resolved` and `site/tests/package-lock.json`).
 - [zizmor](https://docs.zizmor.sh): security problems in the GitHub Actions workflows, such as unpinned actions and template injection. With `GH_TOKEN` set it also checks the actions against GitHub's advisories.
-- [Semgrep](https://semgrep.dev): static analysis of the Swift, Python and C# code with the registry's `p/swift`, `p/python`, `p/csharp` and `p/secrets` rules, without sending usage metrics.
+- [Semgrep](https://semgrep.dev): static analysis of the Swift and Python code with the registry's `p/swift`, `p/python` and `p/secrets` rules, without sending usage metrics.
 
 CI (`.github/workflows/security.yml`) runs it on every push to `main`, every pull request and once a week. The workflows pin each action to a commit SHA, with the version in a comment (`actions/checkout@<sha> # v7.0.1`): zizmor fails on an action used by tag, so pin new ones the same way.
 
