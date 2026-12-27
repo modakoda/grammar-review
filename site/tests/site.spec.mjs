@@ -41,7 +41,7 @@ async function open(page, { release } = {}) {
 test.describe('page', () => {
   test('loads without errors and without horizontal scrolling', async ({ page }) => {
     const problems = await open(page, { release: null });
-    await expect(page).toHaveTitle('Grammar Review');
+    await expect(page).toHaveTitle(/^Grammar Review: /);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);

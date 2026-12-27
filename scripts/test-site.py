@@ -6,6 +6,7 @@ every deployment. The browser tests are in site/tests/ (Playwright).
     python3 scripts/test-site.py [path/to/index.html]
 """
 import html.parser
+import json
 import os
 import re
 import shutil
@@ -41,6 +42,7 @@ class Page(html.parser.HTMLParser):
         self.imgs = []
         self.headings = []
         self.scripts = []
+        self.jsonld = []
         self.styles = []
         self.external = []
         self.titles = 0
@@ -79,10 +81,10 @@ class Page(html.parser.HTMLParser):
                 self.inline_handlers += 1
             if name in ("src", "href") and value and value.startswith(("http://", "https://", "//")):
                 host = re.sub(r"^(https?:)?//", "", value).split("/")[0]
-                if host not in ("github.com", "modakoda.com"):
+                if host not in ("github.com", "modakoda.com", "modakoda.github.io"):
                     self.external.append((tag, host))
         if tag == "script":
-            self._in = "script"
+            self._in = "jsonld" if a.get("type") == "application/ld+json" else "script"
             self._buf = []
             if a.get("src"):
                 self.external.append(("script", a["src"]))
@@ -97,8 +99,8 @@ class Page(html.parser.HTMLParser):
     def handle_endtag(self, tag):
         if tag in VOID:
             return
-        if tag == "script" and self._in == "script":
-            self.scripts.append("".join(self._buf))
+        if tag == "script" and self._in in ("script", "jsonld"):
+            (self.jsonld if self._in == "jsonld" else self.scripts).append("".join(self._buf))
             self._in = None
         elif tag == "style" and self._in == "style":
             self.styles.append("".join(self._buf))
@@ -193,6 +195,43 @@ class Structure(unittest.TestCase):
         self.assertIn("prefers-reduced-motion: reduce", css)
         self.assertIn(":focus-visible", css)
         self.assertIn("--red", css)
+
+
+class SearchEngines(unittest.TestCase):
+    """What Google needs to index the page and show it well."""
+
+    URL = "https://modakoda.github.io/grammar-review/"
+
+    def test_title_and_description_fit_a_search_result(self):
+        title = re.search(r"<title>(.*?)</title>", SOURCE).group(1)
+        self.assertLessEqual(len(title), 60, title)
+        self.assertIn("grammar checker for Mac", title)
+        self.assertTrue(120 <= len(P.meta["description"]) <= 160, len(P.meta["description"]))
+
+    def test_canonical_sitemap_and_robots_agree(self):
+        self.assertIn(f'<link rel="canonical" href="{self.URL}">', SOURCE)
+        self.assertNotIn("noindex", P.meta.get("robots", ""))
+        with open(os.path.join(os.path.dirname(PAGE), "sitemap.xml"), encoding="utf-8") as f:
+            self.assertIn(f"<loc>{self.URL}</loc>", f.read())
+
+    def test_social_image_is_absolute_and_exists(self):
+        image = re.search(r'<meta property="og:image" content="([^"]+)">', SOURCE).group(1)
+        self.assertTrue(image.startswith(self.URL), image)
+        self.assertTrue(os.path.exists(os.path.join(os.path.dirname(PAGE), image[len(self.URL):])))
+
+    def test_structured_data_describes_the_app(self):
+        self.assertEqual(len(P.jsonld), 1)
+        data = json.loads(P.jsonld[0])
+        self.assertEqual(data["@type"], "SoftwareApplication")
+        self.assertEqual(data["url"], self.URL)
+        self.assertEqual(data["offers"]["price"], "0")
+
+    def test_heading_text_has_no_staged_typo(self):
+        h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", SOURCE, re.S).group(1))
+        self.assertEqual(" ".join(h1.split()), "Every sentence right. In every app on your Mac.")
+
+    def test_sections_show_without_javascript(self):
+        self.assertIn("<noscript><style>.reveal { opacity: 1;", SOURCE)
 
 
 class Content(unittest.TestCase):

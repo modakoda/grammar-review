@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grammar Review</title>
-<meta name="description" content="A free, native writing assistant for your Mac. It underlines mistakes in any app, fixes them in one click, rewrites, drafts and tells you how you sound. Your own AI key or a local model; your text stays yours.">
+<title>Grammar Review: free, open-source grammar checker for Mac</title>
+<meta name="description" content="Free, open-source grammar and spelling checker for Mac. Grammar Review underlines mistakes in any app and fixes them in one click. No account, no subscription.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://modakoda.github.io/grammar-review/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Grammar Review — every sentence right, in every app on your Mac">
-<meta property="og:description" content="Underlines mistakes in every app on your Mac and fixes them in one click. Free, native, private.">
+<meta property="og:site_name" content="Grammar Review">
+<meta property="og:url" content="https://modakoda.github.io/grammar-review/">
+<meta property="og:title" content="Grammar Review: free, open-source grammar checker for Mac">
+<meta property="og:description" content="Free, open-source grammar and spelling checker for Mac. Grammar Review underlines mistakes in any app and fixes them in one click. No account, no subscription.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="icon.png">
+<meta property="og:image" content="https://modakoda.github.io/grammar-review/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grammar Review, a grammar checker for Mac: every sentence right, in every app">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -187,6 +195,8 @@ p { margin: 0; }
 @media (min-width: 1100px) { .hero h1 br { display: inline; } }
 .heal { position: relative; display: inline-block; }
 .heal .w { background: var(--wave-red) repeat-x 0 100% / 14px 7px; padding-bottom: 0.03em; transition: opacity 0.4s; }
+/* Drawn by CSS: the heading's own text has the word once, spelled right, for search engines and screen readers. */
+.heal .w::before { content: attr(data-word); }
 .heal .r { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.4s; }
 .heal.fixed .w { opacity: 0; }
 .heal.fixed .r { opacity: 1; }
@@ -451,6 +461,25 @@ footer a:hover { color: var(--ink); }
   .heal.fixed .r::after { animation: none; opacity: 0; }
 }
 </style>
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Grammar Review",
+  "description": "Free, open-source grammar and spelling checker for Mac. Grammar Review underlines mistakes in any app and fixes them in one click. No account, no subscription.",
+  "url": "https://modakoda.github.io/grammar-review/",
+  "image": "https://modakoda.github.io/grammar-review/icon.png",
+  "screenshot": "https://modakoda.github.io/grammar-review/og.png",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14 or later",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "downloadUrl": "https://modakoda.github.io/grammar-review/download/Grammar-Review.dmg",
+  "sameAs": "https://github.com/modakoda/grammar-review",
+  "publisher": { "@type": "Organization", "name": "Modakoda", "url": "https://modakoda.com/" }
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -476,8 +505,8 @@ footer a:hover { color: var(--ink); }
 <section class="hero" id="hero" aria-labelledby="h1">
   <div class="wrap">
     <p class="eyebrow reveal in"><span class="dot" aria-hidden="true"></span>Free, native and open source · macOS 14 or later</p>
-    <h1 id="h1">Every <span class="heal" id="heal"><span class="w" aria-hidden="true">sentense</span><span class="r" aria-hidden="true">sentence</span><span class="sr">sentence</span></span> right. <br>In every app on your Mac.</h1>
-    <p class="lede">Grammar Review sits in the menu bar and follows whatever you’re typing. It underlines mistakes where they are, fixes them in one click, rewrites a sentence, drafts a reply and tells you how you sound. With your own AI key, or a model that never leaves your Mac.</p>
+    <h1 id="h1">Every <span class="heal" id="heal"><span class="w" aria-hidden="true" data-word="sentense"></span><span class="r">sentence</span></span> right. <br>In every app on your Mac.</h1>
+    <p class="lede">Grammar Review is a free, open-source grammar and spelling checker for Mac. It sits in the menu bar, follows whatever you’re typing, underlines mistakes where they are and fixes them in one click. It also rewrites a sentence, drafts a reply and tells you how you sound, with your own AI key or a model that never leaves your Mac.</p>
     <div class="cta">
       <a class="btn btn-primary btn-lg" href="#download" data-dl><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M3 14v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2"/></svg>Download for Mac</a>
       <a class="btn btn-ghost btn-lg" href="#demo">See it work</a>
