@@ -56,6 +56,7 @@ class AssembleSiteTests(unittest.TestCase):
         self.site = self.root / "site"
         self.site.mkdir()
         (self.site / "index.html").write_text("<!doctype html><title>Grammar Review</title>\n")
+        (self.site / "sitemap.xml").write_text("<urlset><url><loc>https://example.test/</loc></url></urlset>\n")
         (self.site / "tests").mkdir()
         (self.site / "tests" / "site.spec.mjs").write_text("// not deployed\n")
         self.releases = self.root / "releases"
@@ -117,6 +118,7 @@ class AssembleSiteTests(unittest.TestCase):
     def test_no_releases_yet(self) -> None:
         result = self.assemble()
         self.assertEqual((self.out / "index.html").read_text(), (self.site / "index.html").read_text())
+        self.assertRegex((self.out / "sitemap.xml").read_text(), r"<loc>https://example\.test/</loc><lastmod>\d{4}-\d\d-\d\d</lastmod>")
         self.assertFalse((self.out / "tests").exists(), "site/tests is not deployed")
         self.assertEqual(self.latest(), {"version": None, "published": None, "minimumSystemVersion": None, "notarized": None, "files": {}})
         self.assertEqual(sorted(path.name for path in (self.out / "download").iterdir()), ["latest.json"])

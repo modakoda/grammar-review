@@ -315,6 +315,11 @@ def main() -> int:
     if args.out.exists():
         shutil.rmtree(args.out)
     shutil.copytree(args.site, args.out, ignore=shutil.ignore_patterns("tests", ".DS_Store"))
+    # Every deployment changes the page or the release it offers, so its date is the page's.
+    sitemap = args.out / "sitemap.xml"
+    if sitemap.exists():
+        stamp = f"</loc><lastmod>{datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d}</lastmod>"
+        sitemap.write_text(sitemap.read_text(encoding="utf-8").replace("</loc>", stamp), encoding="utf-8")
     with tempfile.TemporaryDirectory() as temporary:
         folder = args.releases
         if folder is None:
