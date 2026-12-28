@@ -4,6 +4,8 @@ A Grammarly-style writing assistant for macOS. It lives in the menu bar, follows
 
 Download it, or try the live demo, at [grammar-review.modakoda.com](https://grammar-review.modakoda.com/).
 
+Made by [Modakoda](https://modakoda.com/), a software development company. The [case study](https://modakoda.com/work/grammar-review/) tells how it was built.
+
 - **Instant spelling** from the macOS spellchecker, in any language you have a dictionary for.
 - **Offline grammar** from [Harper](https://writewithharper.com), an open-source grammar checker that runs on your Mac: English grammar, punctuation and word choice as you type, with no AI and no network (see [Offline grammar](#offline-grammar)).
 - **Style guide and consistency checks**, offline: your team's terms (brand names, banned words, preferred spellings), the same word written two ways ("email" and "e-mail"), British and American spelling or straight and curly quotes mixed in one text.
