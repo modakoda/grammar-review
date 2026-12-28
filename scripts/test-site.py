@@ -228,6 +228,14 @@ class SearchEngines(unittest.TestCase):
         self.assertEqual(data["url"], self.URL)
         self.assertEqual(data["offers"]["price"], "0")
 
+    def test_the_page_and_modakoda_link_to_each_other(self):
+        # modakoda.com links here from its footer; the maker and the case study are linked back.
+        for link in ('href="https://modakoda.com/"', 'href="https://modakoda.com/work/grammar-review/"'):
+            self.assertIn(link, SOURCE)
+        data = {d["@type"]: d for d in map(json.loads, P.jsonld)}
+        for kind in ("SoftwareApplication", "WebSite"):
+            self.assertEqual(data[kind]["publisher"]["@id"], "https://modakoda.com/#organization")
+
     def test_faq_data_matches_the_visible_faq(self):
         def clean(markup):
             return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", markup)).split())

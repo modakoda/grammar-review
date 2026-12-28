@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grammar Review: free, open-source grammar checker for Mac</title>
 <meta name="description" content="Free, open-source grammar and spelling checker for Mac. Grammar Review underlines mistakes in any app and fixes them in one click. No account, no subscription.">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Modakoda">
+<meta name="application-name" content="Grammar Review">
 <link rel="canonical" href="https://grammar-review.modakoda.com/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="Grammar Review">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://grammar-review.modakoda.com/">
 <meta property="og:title" content="Grammar Review: free, open-source grammar checker for Mac">
 <meta property="og:description" content="Free, open-source grammar and spelling checker for Mac. Grammar Review underlines mistakes in any app and fixes them in one click. No account, no subscription.">
@@ -477,7 +480,30 @@ footer a:hover { color: var(--ink); }
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "downloadUrl": "https://grammar-review.modakoda.com/download/Grammar-Review.dmg",
   "sameAs": "https://github.com/modakoda/grammar-review",
-  "publisher": { "@type": "Organization", "name": "Modakoda", "url": "https://modakoda.com/" }
+  "inLanguage": "en",
+  "featureList": [
+    "Grammar, spelling and punctuation checks in any Mac app",
+    "Offline spell checking, and offline English grammar with Harper",
+    "One-click fixes and Fix all",
+    "Rewrite in 13 styles",
+    "Write with AI",
+    "Tone and readability insights",
+    "Team style guide",
+    "Plagiarism check",
+    "Your own AI key or a local model"
+  ],
+  "author": { "@type": "Organization", "@id": "https://modakoda.com/#organization", "name": "Modakoda", "url": "https://modakoda.com/" },
+  "publisher": { "@type": "Organization", "@id": "https://modakoda.com/#organization", "name": "Modakoda", "url": "https://modakoda.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Grammar Review",
+  "url": "https://grammar-review.modakoda.com/",
+  "inLanguage": "en",
+  "publisher": { "@type": "Organization", "@id": "https://modakoda.com/#organization", "name": "Modakoda", "url": "https://modakoda.com/" }
 }
 </script>
 <script type="application/ld+json">
@@ -491,6 +517,14 @@ footer a:hover { color: var(--ink); }
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The app is free and open source. Spelling, consistency and the style guide cost nothing. AI suggestions use either your own API key, billed by that service for what you use, or a local model, which costs nothing at all. Settings → AI → Usage shows this month’s requests, tokens and an estimated cost at the service’s list prices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it check spelling and punctuation too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is a spell checker as well as a grammar checker. Spelling is checked on your Mac, in every language it has a dictionary for. Punctuation is checked by Harper in English and by the AI in any language, together with grammar, clarity and style."
       }
     },
     {
@@ -563,6 +597,14 @@ footer a:hover { color: var(--ink); }
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "macOS ties the permission to the app’s code signature, and every unsigned rebuild gets a new one. Click Reset Permission in the setup guide and switch it on again. If you build from source, run scripts/setup-signing.sh once to stop it happening after each rebuild."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who makes Grammar Review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modakoda , a software development company in Vilnius, Lithuania, builds and maintains it as its own open-source product. Read how it was built ."
       }
     }
   ]
@@ -644,12 +686,12 @@ footer a:hover { color: var(--ink); }
 <section class="sec" id="features" aria-labelledby="features-h">
   <div class="wrap">
     <p class="kicker reveal">Features</p>
-    <h2 id="features-h" class="reveal">Everything a paid assistant does. Without the subscription.</h2>
+    <h2 id="features-h" class="reveal">Everything a paid grammar checker does. Without the subscription.</h2>
     <p class="sub reveal">A grammar checker, spell checker and writing assistant in one: checks as you type, rewrites, drafting, tone, and a style guide for your team. In every app you already write in.</p>
     <div class="grid">
       <article class="feat reveal"><p class="art">Mail · Notes · Slack · Safari · Chrome · Pages…</p><h3>Works wherever you type</h3><p>No browser extension, no pasting into a website. Grammar Review reads the focused field through macOS Accessibility, so it shows up in the apps you already use, and switches on Chrome’s and Electron’s hidden accessibility modes for you.</p></article>
       <article class="feat reveal"><p class="art mono">spelling → 0 ms &nbsp;·&nbsp; AI → after you pause</p><h3>Instant, then intelligent</h3><p>Two engines, layered. Spelling, consistency and your style guide are checked on the Mac in milliseconds, and so is English grammar once you install Harper, a free open-source grammar checker. After you pause, the AI reads only the paragraphs you changed.</p></article>
-      <article class="feat reveal"><p class="art">I <span class="u u-red">has</span> a <span class="u u-blue">very unique</span> <span class="u u-amber">idea</span></p><h3>Colour says how much it matters</h3><p>Red for correctness, blue for clarity, a third colour for style. Hover an underline, or just move the caret into it, to see why and fix it.</p></article>
+      <article class="feat reveal"><p class="art">I <span class="u u-red">has</span> a <span class="u u-blue">very unique</span> <span class="u u-amber">idea</span></p><h3>Colour says how much it matters</h3><p>Red for correctness (spelling, grammar and punctuation), blue for clarity, a third colour for style. Hover an underline, or just move the caret into it, to see why and fix it.</p></article>
       <article class="feat reveal"><div class="art"><div class="chips" aria-hidden="true"><span class="chip on">Improve</span><span class="chip">Rephrase</span><span class="chip">Concise</span><span class="chip">Simplify</span><span class="chip">Expand</span><span class="chip">Professional</span><span class="chip">Formal</span><span class="chip">Informal</span><span class="chip">Friendly</span><span class="chip">Confident</span><span class="chip">Diplomatic</span><span class="chip">Persuasive</span><span class="chip">Academic</span></div></div><h3>Rewrite in 13 styles, or in your own words <span class="keys"><kbd>⌃⌥R</kbd></span></h3><p>Select text in any app, or just put the cursor in a sentence to rephrase it. Press the shortcut, pick a style, or type “make it sound excited”. Preview, then replace.</p></article>
       <article class="feat reveal"><p class="art">“a polite reply declining the meeting”</p><h3>Write with AI <span class="keys"><kbd>⌃⌥W</kbd></span></h3><p>Say what you need. It can read the field for context. Insert puts the draft at the cursor, Replace swaps it for your selection. Facts it wasn’t given become placeholders like [date], never guesses.</p></article>
       <article class="feat reveal"><p class="art">Sounds 🙏 Appreciative · 🤗 Friendly</p><h3>Hear how you sound</h3><p>The suggestions panel tells you how your text comes across, with a one-line summary on hover, and warns about tones that may land badly. The AI checks only while the panel is open.</p></article>
@@ -799,6 +841,7 @@ footer a:hover { color: var(--ink); }
     <h2 id="faq-h" class="reveal">Good questions.</h2>
     <div class="faq reveal">
       <details><summary>What does it cost?</summary><div class="a"><p>The app is free and open source. Spelling, consistency and the style guide cost nothing. AI suggestions use either your own API key, billed by that service for what you use, or a local model, which costs nothing at all.</p><p>Settings → AI → Usage shows this month’s requests, tokens and an estimated cost at the service’s list prices.</p></div></details>
+      <details><summary>Does it check spelling and punctuation too?</summary><div class="a"><p>Yes. It is a spell checker as well as a grammar checker. Spelling is checked on your Mac, in every language it has a dictionary for. Punctuation is checked by Harper in English and by the AI in any language, together with grammar, clarity and style.</p></div></details>
       <details><summary>Which apps does it work in?</summary><div class="a"><p>Any app that exposes its text to macOS Accessibility: native Mac apps, Safari, Chrome and other Chromium browsers, and Electron apps. When an app refuses edits, Grammar Review pastes the fix instead and restores your clipboard afterwards.</p><p>Canvas-based editors that draw their own text, like Google Docs, don’t expose it, so they get nothing. Where an app reports text positions wrongly, you still get the badge and the panel.</p></div></details>
       <details><summary>Does it work in my language?</summary><div class="a"><p>Spelling works in every language your Mac has a dictionary for. AI suggestions detect the language automatically, or you can fix it in Settings, and the fix always stays in your language. The large hosted models handle many languages well; small local models are best in English.</p></div></details>
       <details><summary>Does the grammar checker work offline?</summary><div class="a"><p>Yes. Spelling, consistency and your style guide are always checked on your Mac. Install Harper, a free open-source grammar checker (<code>brew install harper</code>), and English grammar, punctuation and word choice are checked offline too, with no AI. With a local model in LM Studio or Ollama, AI suggestions stay on your Mac as well.</p></div></details>
@@ -808,6 +851,7 @@ footer a:hover { color: var(--ink); }
       <details><summary>Why isn’t it in the App Store?</summary><div class="a"><p>The App Store sandbox doesn’t allow an app to read and edit text fields in other apps, which is the whole point of Grammar Review.</p></div></details>
       <details><summary>macOS says it can’t open the app</summary><div class="a"><p>Notarized releases open normally. If a build isn’t notarized, macOS stops it the first time: Control-click the app in Applications and choose Open, or click Open Anyway in System Settings → Privacy &amp; Security. You only need to do this once.</p></div></details>
       <details><summary>It keeps asking for Accessibility again</summary><div class="a"><p>macOS ties the permission to the app’s code signature, and every unsigned rebuild gets a new one. Click Reset Permission in the setup guide and switch it on again. If you build from source, run <code>scripts/setup-signing.sh</code> once to stop it happening after each rebuild.</p></div></details>
+      <details><summary>Who makes Grammar Review?</summary><div class="a"><p><a href="https://modakoda.com/">Modakoda</a>, a software development company in Vilnius, Lithuania, builds and maintains it as its own open-source product. Read <a href="https://modakoda.com/work/grammar-review/">how it was built</a>.</p></div></details>
     </div>
   </div>
 </section>
@@ -816,7 +860,7 @@ footer a:hover { color: var(--ink); }
 <section class="final" aria-labelledby="final-h">
   <div class="wrap">
     <h2 id="final-h" class="reveal">Write like you proofread.<br>Without proofreading.</h2>
-    <p class="sub reveal center">A free grammar checker for your Mac, native and private. Your next email deserves it.</p>
+    <p class="sub reveal center">A free grammar checker, spell checker and writing assistant for your Mac, native and private. Your next email deserves it.</p>
     <p class="cta reveal"><a class="btn btn-primary btn-lg" href="#download" data-dl><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M3 14v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2"/></svg>Download for Mac</a><a class="btn btn-ghost btn-lg" href="https://github.com/modakoda/grammar-review">Source on GitHub</a></p>
   </div>
 </section>
@@ -825,8 +869,8 @@ footer a:hover { color: var(--ink); }
 <footer>
   <div class="wrap">
     <span><img src="favicon.png" alt="" width="18" height="18">Grammar Review · free and open source for macOS</span>
-    <span>© 2026 <a href="https://modakoda.com">Modakoda</a></span>
-    <nav aria-label="Footer"><a href="https://github.com/modakoda/grammar-review">GitHub</a><a href="https://github.com/modakoda/grammar-review/blob/main/README.md">README</a><a href="https://github.com/modakoda/grammar-review/releases">Releases</a><a href="#privacy">Privacy</a><a href="#download">Download</a></nav>
+    <div>© 2026 <a href="https://modakoda.com/">Modakoda</a>, a software development company</div>
+    <nav aria-label="Footer"><a href="https://github.com/modakoda/grammar-review">GitHub</a><a href="https://github.com/modakoda/grammar-review/blob/main/README.md">README</a><a href="https://github.com/modakoda/grammar-review/releases">Releases</a><a href="https://modakoda.com/work/grammar-review/">Case study</a><a href="#privacy">Privacy</a><a href="#download">Download</a></nav>
   </div>
 </footer>
 
