@@ -25,7 +25,8 @@ env:
 jobs:
   security:
     name: Security checks
-    runs-on: macos-26
+    # Linux: nothing here needs macOS, and the macOS runners often leave a job queued until it is cancelled.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,6 +35,9 @@ jobs:
       # The scanners from the Brewfile, current: an old formula list would install old rules and audits.
       - name: Install the scanners
         run: |
+          # The Ubuntu image ships Homebrew but leaves it off the PATH.
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          echo "$HOMEBREW_PREFIX/bin" >> "$GITHUB_PATH"
           brew update --quiet
           brew install gitleaks osv-scanner semgrep zizmor
           gitleaks version
