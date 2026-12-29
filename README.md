@@ -29,6 +29,7 @@ Made by [Modakoda](https://modakoda.com/), a software development company. The [
 - [Troubleshooting](#troubleshooting)
 - [Known limitations](#known-limitations)
 - [Development](#development)
+- [License](#license)
 
 ## Install
 
@@ -318,3 +319,7 @@ All of them are under `https://grammar-review.modakoda.com/`. `latest.json` look
 ```
 
 To see the assembled site, run `python3 scripts/assemble-site.py build/site` with `gh` signed in. `python3 scripts/test-assemble-site.py` tests the script against fake releases; CI runs it too.
+
+## License
+
+[MIT](LICENSE). Copyright © 2026 Modakoda.
