@@ -74,6 +74,38 @@ struct PasteboardTests {
         #expect(pasteboard.pasteboardItems?.isEmpty ?? true)
     }
 
+    @Test func aScheduledRestorePutsTheClipboardBack() async throws {
+        let pasteboard = makePasteboard()
+        defer { pasteboard.releaseGlobally() }
+        pasteboard.clearContents()
+        pasteboard.setString("user clipboard", forType: .string)
+        let controller = PasteController(pasteboard: pasteboard)
+
+        controller.stage("fix")
+        controller.scheduleRestore(after: .milliseconds(10))
+        #expect(pasteboard.string(forType: .string) == "fix")
+        try await Task.sleep(for: .milliseconds(150))
+
+        #expect(pasteboard.string(forType: .string) == "user clipboard")
+    }
+
+    @Test func theNextPasteCancelsARestoreStillWaiting() async throws {
+        let pasteboard = makePasteboard()
+        defer { pasteboard.releaseGlobally() }
+        pasteboard.clearContents()
+        pasteboard.setString("user clipboard", forType: .string)
+        let controller = PasteController(pasteboard: pasteboard)
+
+        controller.stage("first fix")
+        controller.scheduleRestore(after: .milliseconds(30))
+        controller.stage("second fix")
+        try await Task.sleep(for: .milliseconds(150))
+        #expect(pasteboard.string(forType: .string) == "second fix")
+
+        controller.restoreNow()
+        #expect(pasteboard.string(forType: .string) == "user clipboard")
+    }
+
     @Test func keyboardLayoutLookupIsSane() {
         if let code = KeyboardLayout.keyCode(producing: "v") {
             #expect(code < 128)

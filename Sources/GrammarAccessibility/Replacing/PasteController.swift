@@ -47,7 +47,11 @@ final class PasteController {
         return true
     }
 
-    func scheduleRestore(after delay: Duration = .milliseconds(500)) {
+    func scheduleRestore() {
+        scheduleRestore(after: .milliseconds(500))
+    }
+
+    func scheduleRestore(after delay: Duration) {
         restoreTask?.cancel()
         restoreTask = Task { @MainActor [weak self] in
             try? await Task.sleep(for: delay)

@@ -7,9 +7,14 @@ final class AXTextReplacer {
     static let axWriteVerificationTimeout: Duration = .milliseconds(300)
     static let pasteVerificationTimeout: Duration = .milliseconds(400)
 
+    private let paster: any ClipboardPasting
     private var axWritesIgnored = false
 
-    func replace(_ range: NSRange, with replacement: String, in field: AXTextFieldHandle) -> Bool {
+    init(paster: any ClipboardPasting = PasteController.shared) {
+        self.paster = paster
+    }
+
+    func replace(_ range: NSRange, with replacement: String, in field: any ReplacementTarget) -> Bool {
         guard let text = field.readText() else {
             Log.accessibility.info("Replace failed in \(field.logName, privacy: .public): field unreadable")
             return false
@@ -33,8 +38,8 @@ final class AXTextReplacer {
         return paste(plan, replacement: replacement, in: field)
     }
 
-    private func writeThroughAccessibility(_ plan: ReplacementPlan, replacement: String, in field: AXTextFieldHandle) -> ReplacementOutcome {
-        let writeError = field.element.setString(kAXSelectedTextAttribute, replacement)
+    private func writeThroughAccessibility(_ plan: ReplacementPlan, replacement: String, in field: any ReplacementTarget) -> ReplacementOutcome {
+        let writeError = field.setSelectedText(replacement)
         let mightHaveWritten = [AXError.success, .cannotComplete, .failure].contains(writeError)
         let outcome = waitForOutcome(of: plan, in: field, timeout: mightHaveWritten ? Self.axWriteVerificationTimeout : .zero)
         switch outcome {
@@ -50,11 +55,10 @@ final class AXTextReplacer {
         return outcome
     }
 
-    private func paste(_ plan: ReplacementPlan, replacement: String, in field: AXTextFieldHandle) -> Bool {
-        let paste = PasteController.shared
-        guard paste.paste(replacement, intoProcess: field.processID) else { return false }
+    private func paste(_ plan: ReplacementPlan, replacement: String, in field: any ReplacementTarget) -> Bool {
+        guard paster.paste(replacement, intoProcess: field.processID) else { return false }
         let outcome = waitForOutcome(of: plan, in: field, timeout: Self.pasteVerificationTimeout)
-        paste.scheduleRestore()
+        paster.scheduleRestore()
         guard outcome == .applied else {
             Log.accessibility.info("Paste fallback in \(field.logName, privacy: .public) not verified (\(String(describing: outcome), privacy: .public))")
             return false
@@ -64,8 +68,8 @@ final class AXTextReplacer {
         return true
     }
 
-    private func selectAndConfirm(_ range: NSRange, in field: AXTextFieldHandle) -> Bool {
-        let error = field.element.setRange(kAXSelectedTextRangeAttribute, range)
+    private func selectAndConfirm(_ range: NSRange, in field: any ReplacementTarget) -> Bool {
+        let error = field.setSelectedRange(range)
         if error.isUnsupported || error == .invalidUIElement || error == .illegalArgument { return false }
         let deadline = ContinuousClock.now + Self.selectionConfirmationTimeout
         while true {
@@ -79,7 +83,7 @@ final class AXTextReplacer {
         }
     }
 
-    private func waitForOutcome(of plan: ReplacementPlan, in field: AXTextFieldHandle, timeout: Duration) -> ReplacementOutcome {
+    private func waitForOutcome(of plan: ReplacementPlan, in field: any ReplacementTarget, timeout: Duration) -> ReplacementOutcome {
         let deadline = ContinuousClock.now + timeout
         var outcome = plan.outcome(for: field.readText())
         while outcome != .applied, ContinuousClock.now < deadline {
@@ -89,8 +93,8 @@ final class AXTextReplacer {
         return outcome
     }
 
-    private func finish(_ plan: ReplacementPlan, in field: AXTextFieldHandle) {
-        _ = field.element.setRange(kAXSelectedTextRangeAttribute, plan.caretAfter)
+    private func finish(_ plan: ReplacementPlan, in field: any ReplacementTarget) {
+        _ = field.setSelectedRange(plan.caretAfter)
         field.invalidateGeometry()
     }
 }
