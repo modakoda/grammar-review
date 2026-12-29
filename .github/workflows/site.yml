@@ -110,4 +110,4 @@ jobs:
       # rather than at their next crawl. The key is public: site/<key>.txt proves the site sent it.
       - name: Tell search engines the page changed
         continue-on-error: true
-        run: curl -fsS --retry 2 "https://api.indexnow.org/indexnow?url=https://grammar-review.modakoda.com/&key=40abdf3243212fb758ac82a577ef29ca"
+        run: curl -fsS --retry 2 "https://api.indexnow.org/indexnow?url=https://grammar-review.modakoda.com/&key=40abdf3243212fb758ac82a577ef29ca" # gitleaks:allow
