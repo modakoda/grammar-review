@@ -480,6 +480,7 @@ footer a:hover { color: var(--ink); }
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "downloadUrl": "https://grammar-review.modakoda.com/download/Grammar-Review.dmg",
   "sameAs": "https://github.com/modakoda/grammar-review",
+  "license": "https://spdx.org/licenses/MIT.html",
   "inLanguage": "en",
   "featureList": [
     "Grammar, spelling and punctuation checks in any Mac app",
@@ -516,7 +517,15 @@ footer a:hover { color: var(--ink); }
       "name": "What does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The app is free and open source. Spelling, consistency and the style guide cost nothing. AI suggestions use either your own API key, billed by that service for what you use, or a local model, which costs nothing at all. Settings → AI → Usage shows this month’s requests, tokens and an estimated cost at the service’s list prices."
+        "text": "The app is free and open source under the MIT license. Spelling, consistency and the style guide cost nothing. AI suggestions use either your own API key, billed by that service for what you use, or a local model, which costs nothing at all. Settings → AI → Usage shows this month’s requests, tokens and an estimated cost at the service’s list prices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Grammar Review open source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The source code is on GitHub under the MIT license and anyone may read it, change it and share their own version, provided the copyright notice stays with it."
       }
     },
     {
@@ -813,7 +822,7 @@ footer a:hover { color: var(--ink); }
         <div class="soon-only">
           <p><span class="soon">First release coming soon.</span> Until then, build it from source: it takes one command (<a href="#source">see below</a>).</p>
         </div>
-        <p class="fine">Free and open source. Release builds check for updates once installed. The latest version is always at <code>download/Grammar-Review.dmg</code>; the full list is on <a href="https://github.com/modakoda/grammar-review/releases">GitHub Releases</a>.</p>
+        <p class="fine">Free and open source under the <a href="https://github.com/modakoda/grammar-review/blob/main/LICENSE">MIT license</a>. Release builds check for updates once installed. The latest version is always at <code>download/Grammar-Review.dmg</code>; the full list is on <a href="https://github.com/modakoda/grammar-review/releases">GitHub Releases</a>.</p>
         <details id="dlSha" hidden><summary>SHA-256 checksums</summary><dl id="dlShaList"></dl><p>To check a download, run <code id="dlShaCmd">shasum -a 256 Grammar-Review.dmg</code> in Terminal and compare.</p></details>
       </div>
       <div class="reveal">
@@ -840,7 +849,8 @@ footer a:hover { color: var(--ink); }
     <p class="kicker reveal">FAQ</p>
     <h2 id="faq-h" class="reveal">Good questions.</h2>
     <div class="faq reveal">
-      <details><summary>What does it cost?</summary><div class="a"><p>The app is free and open source. Spelling, consistency and the style guide cost nothing. AI suggestions use either your own API key, billed by that service for what you use, or a local model, which costs nothing at all.</p><p>Settings → AI → Usage shows this month’s requests, tokens and an estimated cost at the service’s list prices.</p></div></details>
+      <details><summary>What does it cost?</summary><div class="a"><p>The app is free and open source under the MIT license. Spelling, consistency and the style guide cost nothing. AI suggestions use either your own API key, billed by that service for what you use, or a local model, which costs nothing at all.</p><p>Settings → AI → Usage shows this month’s requests, tokens and an estimated cost at the service’s list prices.</p></div></details>
+      <details><summary>Is Grammar Review open source?</summary><div class="a"><p>Yes. The source code is on <a href="https://github.com/modakoda/grammar-review">GitHub</a> under the <a href="https://github.com/modakoda/grammar-review/blob/main/LICENSE">MIT license</a> and anyone may read it, change it and share their own version, provided the copyright notice stays with it.</p></div></details>
       <details><summary>Does it check spelling and punctuation too?</summary><div class="a"><p>Yes. It is a spell checker as well as a grammar checker. Spelling is checked on your Mac, in every language it has a dictionary for. Punctuation is checked by Harper in English and by the AI in any language, together with grammar, clarity and style.</p></div></details>
       <details><summary>Which apps does it work in?</summary><div class="a"><p>Any app that exposes its text to macOS Accessibility: native Mac apps, Safari, Chrome and other Chromium browsers, and Electron apps. When an app refuses edits, Grammar Review pastes the fix instead and restores your clipboard afterwards.</p><p>Canvas-based editors that draw their own text, like Google Docs, don’t expose it, so they get nothing. Where an app reports text positions wrongly, you still get the badge and the panel.</p></div></details>
       <details><summary>Does it work in my language?</summary><div class="a"><p>Spelling works in every language your Mac has a dictionary for. AI suggestions detect the language automatically, or you can fix it in Settings, and the fix always stays in your language. The large hosted models handle many languages well; small local models are best in English.</p></div></details>
@@ -870,7 +880,7 @@ footer a:hover { color: var(--ink); }
   <div class="wrap">
     <span><img src="favicon.png" alt="" width="18" height="18">Grammar Review · free and open source for macOS</span>
     <div>© 2026 <a href="https://modakoda.com/">Modakoda</a>, a software development company</div>
-    <nav aria-label="Footer"><a href="https://github.com/modakoda/grammar-review">GitHub</a><a href="https://github.com/modakoda/grammar-review/blob/main/README.md">README</a><a href="https://github.com/modakoda/grammar-review/releases">Releases</a><a href="https://modakoda.com/work/grammar-review/">Case study</a><a href="#privacy">Privacy</a><a href="#download">Download</a></nav>
+    <nav aria-label="Footer"><a href="https://github.com/modakoda/grammar-review">GitHub</a><a href="https://github.com/modakoda/grammar-review/blob/main/README.md">README</a><a href="https://github.com/modakoda/grammar-review/blob/main/LICENSE">MIT license</a><a href="https://github.com/modakoda/grammar-review/releases">Releases</a><a href="https://modakoda.com/work/grammar-review/">Case study</a><a href="#privacy">Privacy</a><a href="#download">Download</a></nav>
   </div>
 </footer>
 

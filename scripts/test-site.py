@@ -228,6 +228,13 @@ class SearchEngines(unittest.TestCase):
         self.assertEqual(data["url"], self.URL)
         self.assertEqual(data["offers"]["price"], "0")
 
+    def test_the_page_names_the_license_in_the_repository(self):
+        data = {d["@type"]: d for d in map(json.loads, P.jsonld)}["SoftwareApplication"]
+        self.assertEqual(data["license"], "https://spdx.org/licenses/MIT.html")
+        self.assertIn('href="https://github.com/modakoda/grammar-review/blob/main/LICENSE"', SOURCE)
+        with open(os.path.join(os.path.dirname(os.path.dirname(PAGE)), "LICENSE"), encoding="utf-8") as f:
+            self.assertTrue(f.read().startswith("MIT License"))
+
     def test_indexnow_key_in_the_workflow_is_published(self):
         root = os.path.dirname(os.path.dirname(PAGE))
         with open(os.path.join(root, ".github", "workflows", "site.yml"), encoding="utf-8") as f:
