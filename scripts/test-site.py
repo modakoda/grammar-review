@@ -228,6 +228,14 @@ class SearchEngines(unittest.TestCase):
         self.assertEqual(data["url"], self.URL)
         self.assertEqual(data["offers"]["price"], "0")
 
+    def test_indexnow_key_in_the_workflow_is_published(self):
+        root = os.path.dirname(os.path.dirname(PAGE))
+        with open(os.path.join(root, ".github", "workflows", "site.yml"), encoding="utf-8") as f:
+            key = re.search(r"api\.indexnow\.org/indexnow\?url=([^&]+)&key=([0-9a-f]{32})\"", f.read())
+        self.assertEqual(key.group(1), self.URL)
+        with open(os.path.join(os.path.dirname(PAGE), key.group(2) + ".txt"), encoding="utf-8") as f:
+            self.assertEqual(f.read(), key.group(2))
+
     def test_the_page_and_modakoda_link_to_each_other(self):
         # modakoda.com links here from its footer; the maker and the case study are linked back.
         for link in ('href="https://modakoda.com/"', 'href="https://modakoda.com/work/grammar-review/"'):

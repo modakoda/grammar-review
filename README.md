@@ -293,7 +293,7 @@ python3 -m http.server 4173 --directory site
 
 Two test suites cover the page. `python3 scripts/test-site.py` checks its structure, links, accessibility basics, the download contract and the facts it states, without a browser. `site/tests/` runs the demos and the download states in headless Chromium at desktop and phone widths: `cd site/tests && npm ci && npx playwright install chromium && npm test`. `.github/workflows/site.yml` runs both, and `scripts/test-assemble-site.py`, on every change to the site.
 
-Once they pass, the same workflow publishes the site to GitHub Pages on every push to `main` that touches it and after every release. Before the first deploy, set Settings → Pages → *Source* to **GitHub Actions**. The site is served at `grammar-review.modakoda.com`: a `CNAME` DNS record for it points to `modakoda.github.io`, and Settings → Pages → *Custom domain* names it. Release files never go into git: `scripts/assemble-site.py` copies `site/` and adds these, made from the GitHub releases:
+Once they pass, the same workflow publishes the site to GitHub Pages on every push to `main` that touches it and after every release. Before the first deploy, set Settings → Pages → *Source* to **GitHub Actions**. After each deployment the workflow tells [IndexNow](https://www.indexnow.org) search engines (Bing and those that share its index) that the page changed; `site/<key>.txt` is the public key that proves the site sent it. The site is served at `grammar-review.modakoda.com`: a `CNAME` DNS record for it points to `modakoda.github.io`, and Settings → Pages → *Custom domain* names it. Release files never go into git: `scripts/assemble-site.py` copies `site/` and adds these, made from the GitHub releases:
 
 | Path | What |
 |---|---|
