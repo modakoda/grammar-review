@@ -21,7 +21,7 @@ final class FakeField: TextFieldHandle {
     let processID: pid_t = 42
     let bundleID: String? = "com.apple.TextEdit"
     let appName: String? = "TextEdit"
-    let isSecure = false
+    var isSecure = false
 
     init(_ text: String?) {
         self.text = text
@@ -61,13 +61,15 @@ final class FakeOverlay: SuggestionPresenting {
     weak var delegate: (any SuggestionPresenterDelegate)?
     let isShowingPanel = false
     private(set) var states: [OverlayState] = []
+    private(set) var rewrites: [RewriteState?] = []
+    private(set) var composes: [ComposeState?] = []
     private(set) var hides = 0
 
     func update(_ state: OverlayState) { states.append(state) }
     func showCard(for issueID: UUID?) {}
     func togglePanel() {}
-    func showRewrite(_ state: RewriteState?) {}
-    func showCompose(_ state: ComposeState?) {}
+    func showRewrite(_ state: RewriteState?) { rewrites.append(state) }
+    func showCompose(_ state: ComposeState?) { composes.append(state) }
     func hideAll() { hides += 1 }
 }
 
@@ -104,6 +106,38 @@ final class FakeEngine: GrammarChecking {
     }
 
     func learnWord(_ word: String) {}
+}
+
+/// Answers rewrites and drafts with `respond`, which gets the request as one line: "improve: text",
+/// "instruction Shorter: text" or "compose Request | context".
+final class FakeWriter: TextRewriting, TextComposing {
+    private let state = OSAllocatedUnfairLock(initialState: [String]())
+    private let respond: @Sendable (String) async throws -> String
+
+    init(respond: @escaping @Sendable (String) async throws -> String = { "[\($0)]" }) {
+        self.respond = respond
+    }
+
+    var requests: [String] { state.withLock { $0 } }
+
+    func rewrite(_ text: String, tone: RewriteTone, settings: AppSettings) async throws -> String {
+        try await answer("\(tone): \(text)")
+    }
+
+    func rewrite(_ text: String, instruction: String, settings: AppSettings) async throws -> String {
+        try await answer("instruction \(instruction): \(text)")
+    }
+
+    func compose(_ request: String, context: String?, settings: AppSettings) async throws -> String {
+        try await answer("compose \(request) | \(context ?? "no context")")
+    }
+
+    func validateAPIKey(_ key: String, model: String) async throws {}
+
+    private func answer(_ request: String) async throws -> String {
+        state.withLock { $0.append(request) }
+        return try await respond(request)
+    }
 }
 
 final class FakeToneDetector: ToneDetecting {
