@@ -51,11 +51,14 @@ jobs:
         run: swift build --build-tests -Xswiftc -warnings-as-errors
       - name: Test
         run: scripts/test.sh --skip-build
-      # A test that kills the test process leaves only "unexpected signal" in the log. Run one at a
-      # time, the last test started is the one that did it.
+      # A test that kills the test process leaves only "unexpected signal" in the log.
       - name: Find the test that crashed
         if: failure()
-        run: scripts/test.sh --skip-build --no-parallel 2>&1 | tail -n 60
+        run: |
+          helper="$(dirname "$(xcrun --find swift)")/../libexec/swift/pm/swiftpm-testing-helper"
+          bundle="$PWD/.build/arm64-apple-macosx/debug/GrammarReviewPackageTests.xctest/Contents/MacOS/GrammarReviewPackageTests"
+          lldb --batch -o run -k 'thread backtrace' -k 'quit 1' -- "$helper" --test-bundle-path "$bundle" "$bundle" \
+            --testing-library swift-testing --filter FocusedFieldWatcherTests 2>&1 | tail -n 80
 
   # Lint and the release build together take about as long as the debug build and the tests, so they
   # share a runner.
