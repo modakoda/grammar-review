@@ -2,7 +2,8 @@ import AppKit
 import ApplicationServices
 import GrammarModels
 
-final class AXTextFieldHandle: TextFieldHandle {
+// Not final: the field watcher's tests subclass it to stand in for a field no app is showing.
+class AXTextFieldHandle: TextFieldHandle {
     static let frameCacheLifetime: Duration = .milliseconds(50)
     static let largeTextThreshold = 50_000
 
