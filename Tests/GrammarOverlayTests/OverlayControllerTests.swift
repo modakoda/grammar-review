@@ -87,9 +87,7 @@ private final class OverlayHarness {
 }
 
 @MainActor
-// Not on CI: the test process dies with signal 5 when it opens a window on the GitHub runner, and the
-// runner keeps no crash report to say why.
-@Suite("Overlay windows", .serialized, .enabled(if: ProcessInfo.processInfo.environment["CI"] == nil), .timeLimit(.minutes(1)))
+@Suite("Overlay windows", .serialized, .timeLimit(.minutes(1)))
 struct OverlayControllerTests {
     private typealias Harness = OverlayHarness
 
