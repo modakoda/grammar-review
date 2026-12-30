@@ -15,9 +15,9 @@ public final class OverlayController: SuggestionPresenting {
 
     lazy var actions = makeActions()
     private let underlines = UnderlinePresenter()
-    private lazy var badge = BadgePresenter(actions: actions)
-    private lazy var card = SuggestionCardPresenter(actions: actions)
-    private lazy var suggestionsPanel = SuggestionsPanelPresenter(actions: actions)
+    lazy var badge = BadgePresenter(actions: actions)
+    lazy var card = SuggestionCardPresenter(actions: actions)
+    lazy var suggestionsPanel = SuggestionsPanelPresenter(actions: actions)
     lazy var rewriteCard = RewriteCardPresenter(actions: actions)
     lazy var composeCard = ComposeCardPresenter(actions: actions)
 
