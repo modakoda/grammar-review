@@ -18,7 +18,7 @@ final class FakeField: TextFieldHandle {
     private(set) var replacements: [String] = []
     private(set) var rectRequests: [NSRange] = []
 
-    let processID: pid_t = 42
+    var processID: pid_t = 42
     let bundleID: String? = "com.apple.TextEdit"
     let appName: String? = "TextEdit"
     var isSecure = false
@@ -57,17 +57,30 @@ final class FakeField: TextFieldHandle {
 }
 
 @MainActor
+final class FakeTracker: FocusTracking {
+    weak var delegate: (any FocusTrackingDelegate)?
+    var focusedField: (any TextFieldHandle)?
+    var windowsAreHidden = false
+    private(set) var starts = 0
+
+    func start() { starts += 1 }
+    func stop() {}
+}
+
+@MainActor
 final class FakeOverlay: SuggestionPresenting {
     weak var delegate: (any SuggestionPresenterDelegate)?
-    let isShowingPanel = false
+    var isShowingPanel = false
     private(set) var states: [OverlayState] = []
     private(set) var rewrites: [RewriteState?] = []
     private(set) var composes: [ComposeState?] = []
+    private(set) var cards: [UUID?] = []
+    private(set) var panelToggles = 0
     private(set) var hides = 0
 
     func update(_ state: OverlayState) { states.append(state) }
-    func showCard(for issueID: UUID?) {}
-    func togglePanel() {}
+    func showCard(for issueID: UUID?) { cards.append(issueID) }
+    func togglePanel() { panelToggles += 1 }
     func showRewrite(_ state: RewriteState?) { rewrites.append(state) }
     func showCompose(_ state: ComposeState?) { composes.append(state) }
     func hideAll() { hides += 1 }
@@ -77,6 +90,7 @@ final class FakeEngine: GrammarChecking {
     private struct State {
         var requests: [CheckRequest] = []
         var streams: [AsyncStream<CheckResult>.Continuation] = []
+        var learned: [String] = []
     }
 
     private let state = OSAllocatedUnfairLock(initialState: State())
@@ -105,7 +119,11 @@ final class FakeEngine: GrammarChecking {
         state.withLock { $0.streams.last }?.yield(result)
     }
 
-    func learnWord(_ word: String) {}
+    var learned: [String] { state.withLock { $0.learned } }
+
+    func learnWord(_ word: String) {
+        state.withLock { $0.learned.append(word) }
+    }
 }
 
 /// Answers rewrites and drafts with `respond`, which gets the request as one line: "improve: text",
