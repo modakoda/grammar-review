@@ -18,7 +18,12 @@ private final class FakeHandle: AXTextFieldHandle {
 
     init(pid: pid_t = 999_999_001) {
         super.init(element: AXElement.application(pid), processID: pid, bundleID: "com.example.app", appName: "Example", role: "AXTextArea")
+        Self.kept.append(self)
     }
+
+    // Never freed: Swift Testing drops the suite off the main thread, and with Swift 6.3 a handle freed there
+    // stops the whole test run.
+    private static var kept: [FakeHandle] = []
 
     override func readText() -> String? {
         textReads += 1
