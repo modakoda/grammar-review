@@ -51,6 +51,22 @@ jobs:
         run: swift build --build-tests -Xswiftc -warnings-as-errors
       - name: Test
         run: scripts/test.sh --skip-build
+      # A test that crashes the test process leaves only "unexpected signal" in the log.
+      - name: Show crash reports
+        if: failure()
+        run: |
+          sleep 15
+          python3 - <<'PY'
+          import glob, json, os
+          for path in glob.glob(os.path.expanduser("~/Library/Logs/DiagnosticReports/*.ips")):
+              header, _, body = open(path).read().partition("\n")
+              report = json.loads(body)
+              print("==", json.loads(header).get("app_name"), report.get("exception"), report.get("asi"))
+              for thread in report.get("threads", []):
+                  if thread.get("triggered"):
+                      for frame in thread.get("frames", [])[:40]:
+                          print("  ", report["usedImages"][frame["imageIndex"]].get("name"), frame.get("symbol"))
+          PY
 
   # Lint and the release build together take about as long as the debug build and the tests, so they
   # share a runner.
