@@ -60,7 +60,7 @@ jobs:
           platform="$(xcrun --show-sdk-platform-path)/Developer"
           lldb --batch -o "settings set target.env-vars DYLD_FRAMEWORK_PATH=$platform/Library/Frameworks DYLD_LIBRARY_PATH=$platform/usr/lib" \
             -o run -k 'thread backtrace' -k 'quit 1' -- "$helper" --test-bundle-path "$bundle" "$bundle" \
-            --testing-library swift-testing --filter FocusedFieldWatcherTests 2>&1 | tail -n 80
+            --testing-library swift-testing 2>&1 | tail -n 80
 
   # Lint and the release build together take about as long as the debug build and the tests, so they
   # share a runner.
